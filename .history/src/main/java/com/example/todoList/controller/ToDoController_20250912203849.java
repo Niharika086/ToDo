@@ -1,0 +1,48 @@
+package com.example.todoList.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.example.todoList.ToDoService.ToDoService;
+
+
+@Controller
+public class ToDoController {
+    @Autowired
+    private ToDoService service;
+    
+    @GetMapping
+    public String viewAllToDoItems(Model model){
+       model.addA service.getAllToDoItems();
+    }
+
+    @PostMapping
+    public String updateToDoStatus(){
+
+    }
+
+    @GetMapping
+    public String addToDoItem(){
+
+    }
+
+    @PostMapping
+    public String saveToDoItem(){
+    
+    }
+    @GetMapping
+    public String editToDoItem(){
+    
+    }
+    @PostMapping
+    public String editSaveToDoItem(){
+    
+    }
+    @PostMapping
+    public String deleteToDoItem(){
+    
+    }
+}

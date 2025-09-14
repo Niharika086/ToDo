@@ -1,0 +1,59 @@
+package com.example.todoList.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.example.todoList.ToDoService.ToDoService;
+
+
+@Controller
+public class ToDoController {
+    @Autowired
+    private ToDoService service;
+    
+    @GetMapping("/","viewToDoList")
+    public String viewAllToDoItems(Model model, @ModelAttribute("message") String message){
+       model.addAttribute("list", service.getAllToDoItems());
+       model.addAttribute("msg", message);
+       return "ViewToDoList";
+    }
+
+    @PostMapping("/updateToDoStatus/{id}")
+    public String updateToDoStatus(@PathVariable Long id, RedirectAttributes redirectAttributes){
+        if(service.updateStatus(id)){
+            redirectAttributes.addFlashAttribute("message", "Status updated successfully");
+            return "redirect:/viewToDoList";
+        }
+        redirectAttributes.addFlashAttribute("message", "Error updating status");
+        return "redirect:/viewToDoList";
+
+    }
+
+    @GetMapping("/addToDoItem")
+    public String addToDoItem(){
+        return "AddToDo"
+    }
+
+    @PostMapping
+    public String saveToDoItem(){
+    
+    }
+    @GetMapping
+    public String editToDoItem(){
+    
+    }
+    @PostMapping
+    public String editSaveToDoItem(){
+    
+    }
+    @PostMapping
+    public String deleteToDoItem(){
+    
+    }
+}

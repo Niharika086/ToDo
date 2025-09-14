@@ -1,0 +1,19 @@
+package com.example.todoList.model;
+
+import java.util.Date;
+
+public class ToDo {
+    private long id;
+    private String title;
+    private Date date;
+    private String status;
+
+    public ToDo(){
+
+    }
+    public Long getId(){
+        return id;
+    }
+
+    pub
+}

@@ -1,0 +1,43 @@
+package com.example.todoList.ToDoService;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.todoList.Repo.IToDoRepo;
+import com.example.todoList.model.ToDo;
+
+@Service
+public class ToDoService {
+
+    @Autowired
+    IToDoRepo repo;
+    public List<ToDo> getAllToDoItems(){
+        ArrayList<ToDo> todoList = new ArrayList<>();
+        repo.findAll().forEach(todo -> todoList.add(todo));
+
+        return todoList;
+    }
+
+    public ToDo getToDoItemById(){
+
+        return repo.findById(id).get();
+
+    }
+
+    boolean saveOrUpdateToDoItem(){
+        TOgetToDoItemById(id);
+
+    }
+
+    boolean deleteToDoItem(){
+
+    }
+
+    boolean updateStatus(){
+
+    }
+
+}
